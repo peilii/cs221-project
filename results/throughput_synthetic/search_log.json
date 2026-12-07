@@ -1,0 +1,183 @@
+{
+ "cem": [
+  {
+   "iter": 0,
+   "best": 0.9734627093715902,
+   "mean_candidate": 0.9734627093715902
+  },
+  {
+   "iter": 1,
+   "best": 1.0476237720399895,
+   "mean_candidate": 0.670880838683694,
+   "elite_mean": 1.0197825732254426
+  },
+  {
+   "iter": 2,
+   "best": 1.0648521149211452,
+   "mean_candidate": 0.9024832781813079,
+   "elite_mean": 1.0559032975423839
+  },
+  {
+   "iter": 3,
+   "best": 1.065941604108906,
+   "mean_candidate": 0.9864484187190553,
+   "elite_mean": 1.0614144091284998
+  },
+  {
+   "iter": 4,
+   "best": 1.0664508879643453,
+   "mean_candidate": 1.006954148833546,
+   "elite_mean": 1.0633758749797184
+  },
+  {
+   "iter": 5,
+   "best": 1.0669146805896204,
+   "mean_candidate": 1.051668343004407,
+   "elite_mean": 1.0635927045858888
+  },
+  {
+   "iter": 6,
+   "best": 1.0669146805896204,
+   "mean_candidate": 1.055243618531618,
+   "elite_mean": 1.0627082029288764
+  },
+  {
+   "iter": 7,
+   "best": 1.0669146805896204,
+   "mean_candidate": 1.0593501105085283,
+   "elite_mean": 1.0648011586794233
+  },
+  {
+   "iter": 8,
+   "best": 1.0670285873550212,
+   "mean_candidate": 1.0588167564973041,
+   "elite_mean": 1.0651222967187737
+  },
+  {
+   "iter": 9,
+   "best": 1.0698952775771566,
+   "mean_candidate": 1.0583562222530016,
+   "elite_mean": 1.0671039524588064
+  },
+  {
+   "iter": 10,
+   "best": 1.0698952775771566,
+   "mean_candidate": 1.0597730956497795,
+   "elite_mean": 1.0647025671724688
+  },
+  {
+   "iter": 11,
+   "best": 1.0698952775771566,
+   "mean_candidate": 1.0609583602740038,
+   "elite_mean": 1.0670594673781857
+  },
+  {
+   "iter": 12,
+   "best": 1.0698952775771566,
+   "mean_candidate": 1.0595931262735083,
+   "elite_mean": 1.0664453562171408
+  }
+ ],
+ "tuned_default_grid": [
+  {
+   "overlap_score_credit": 0.5,
+   "prefill_load_scale": 0.25,
+   "train_rel_tput": 0.9369480505005332
+  },
+  {
+   "overlap_score_credit": 0.5,
+   "prefill_load_scale": 0.5,
+   "train_rel_tput": 0.9673193882022462
+  },
+  {
+   "overlap_score_credit": 0.5,
+   "prefill_load_scale": 1.0,
+   "train_rel_tput": 0.9469524621459058
+  },
+  {
+   "overlap_score_credit": 0.5,
+   "prefill_load_scale": 2.0,
+   "train_rel_tput": 0.9530612652478169
+  },
+  {
+   "overlap_score_credit": 0.5,
+   "prefill_load_scale": 4.0,
+   "train_rel_tput": 0.9408665037342189
+  },
+  {
+   "overlap_score_credit": 1.0,
+   "prefill_load_scale": 0.25,
+   "train_rel_tput": 0.9972159827763714
+  },
+  {
+   "overlap_score_credit": 1.0,
+   "prefill_load_scale": 0.5,
+   "train_rel_tput": 0.9942062818243742
+  },
+  {
+   "overlap_score_credit": 1.0,
+   "prefill_load_scale": 1.0,
+   "train_rel_tput": 1.0020322583996686
+  },
+  {
+   "overlap_score_credit": 1.0,
+   "prefill_load_scale": 2.0,
+   "train_rel_tput": 1.0079778772522694
+  },
+  {
+   "overlap_score_credit": 1.0,
+   "prefill_load_scale": 4.0,
+   "train_rel_tput": 1.0037927384428884
+  },
+  {
+   "overlap_score_credit": 2.0,
+   "prefill_load_scale": 0.25,
+   "train_rel_tput": 1.0433249775970073
+  },
+  {
+   "overlap_score_credit": 2.0,
+   "prefill_load_scale": 0.5,
+   "train_rel_tput": 1.0355097160831073
+  },
+  {
+   "overlap_score_credit": 2.0,
+   "prefill_load_scale": 1.0,
+   "train_rel_tput": 1.0388563841864227
+  },
+  {
+   "overlap_score_credit": 2.0,
+   "prefill_load_scale": 2.0,
+   "train_rel_tput": 1.0384830371692444
+  },
+  {
+   "overlap_score_credit": 2.0,
+   "prefill_load_scale": 4.0,
+   "train_rel_tput": 1.045093317849017
+  },
+  {
+   "overlap_score_credit": 4.0,
+   "prefill_load_scale": 0.25,
+   "train_rel_tput": 1.0610644143966659
+  },
+  {
+   "overlap_score_credit": 4.0,
+   "prefill_load_scale": 0.5,
+   "train_rel_tput": 1.0526643498423836
+  },
+  {
+   "overlap_score_credit": 4.0,
+   "prefill_load_scale": 1.0,
+   "train_rel_tput": 1.0558742067236992
+  },
+  {
+   "overlap_score_credit": 4.0,
+   "prefill_load_scale": 2.0,
+   "train_rel_tput": 1.0551741016545866
+  },
+  {
+   "overlap_score_credit": 4.0,
+   "prefill_load_scale": 4.0,
+   "train_rel_tput": 1.0584591883124383
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+# Dynamo default prefill cost re-expressed in the cs221-learned-cost plugin (uncached + queued prefill + KV footprint, 1:1:1; random ties)
+worker_selection:
+  prefill:
+    parameters:
+      feature_mean:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      feature_std:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      layers:
+      - bias:
+        - 0.0
+        weight:
+        - - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.0
+    type: cs221-learned-cost

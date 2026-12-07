@@ -1,0 +1,1 @@
+{"id":"chatcmpl-5b962237-133d-40b6-8f70-d30655d4a7b1","choices":[{"index":0,"message":{"content":"til knowffectmon","refusal":null,"role":"assistant"},"finish_reason":"length","logprobs":null}],"created":1795243041,"model":"Qwen/Qwen3-0.6B","object":"chat.completion","usage":{"prompt_tokens":10,"completion_tokens":4,"total_tokens":14,"prompt_tokens_details":{"cached_tokens":0}}}

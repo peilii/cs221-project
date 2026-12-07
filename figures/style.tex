@@ -1,0 +1,35 @@
+% Shared look of the report's diagrams (XeLaTeX). build.sh compiles each figure with tectonic
+% and writes it as PNG into final/figures.
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{FiraSans}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-SemiBold,
+  ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]
+\setmathfont{FiraMath-Regular.otf}
+\usetikzlibrary{arrows.meta, calc, backgrounds, fit}
+
+\definecolor{ink}{HTML}{1F2328}
+\definecolor{soft}{HTML}{59636E}
+\definecolor{dynline}{HTML}{8C959F}   % Dynamo as shipped
+\definecolor{dynfill}{HTML}{EEF0F2}
+\definecolor{ourline}{HTML}{1F5FA8}   % set or added by this project
+\definecolor{ourfill}{HTML}{DCE8F7}
+\definecolor{cached}{HTML}{2A9D8F}
+\definecolor{uncached}{HTML}{E07A2F}
+\definecolor{queued}{HTML}{9AA4AE}
+
+% Fira Math's relation spacing reads loose at figure sizes.
+\AtBeginDocument{\thickmuskip=3mu plus 2mu\relax\medmuskip=2.5mu plus 1mu minus 1mu\relax}
+
+\newcommand{\head}[1]{{\footnotesize\bfseries #1}}
+\newcommand{\lblsize}{\fontsize{6.3}{7.3}\selectfont}
+
+\tikzset{
+  base/.style={align=center, inner sep=3pt, line width=0.6pt, text=ink},
+  box/.style={base, draw=dynline, fill=dynfill},
+  ours/.style={base, draw=ourline, fill=ourfill},
+  plain/.style={base, draw=dynline, fill=white},
+  flow/.style={-{Stealth[length=1.9mm, width=1.5mm]}, line width=0.7pt, draw=ink!85},
+  feed/.style={flow, dashed, draw=soft},
+  lbl/.style={font=\lblsize, text=soft, inner sep=1.5pt},
+  swatch/.style={minimum width=0.42cm, minimum height=0.24cm, inner sep=0pt},
+}

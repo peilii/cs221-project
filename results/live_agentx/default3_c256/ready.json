@@ -1,0 +1,1 @@
+{"id":"chatcmpl-5390758a-8be3-4339-8127-b7d6e400cb95","choices":[{"index":0,"message":{"content":" )\n its IN List","refusal":null,"role":"assistant"},"finish_reason":"length","logprobs":null}],"created":1795245931,"model":"Qwen/Qwen3-0.6B","object":"chat.completion","usage":{"prompt_tokens":10,"completion_tokens":4,"total_tokens":14,"prompt_tokens_details":{"cached_tokens":0}}}

@@ -1,0 +1,42 @@
+[
+ {
+  "logged_requests": 8000,
+  "joined": 8000,
+  "explore_frac": 0.303125,
+  "round": 0,
+  "epsilon": 0.3,
+  "behavior_mean_ttft_ms": 328.5277010733745,
+  "samples": 8000,
+  "val_r2": 0.8232720405691201
+ },
+ {
+  "logged_requests": 8000,
+  "joined": 8000,
+  "explore_frac": 0.105875,
+  "round": 1,
+  "epsilon": 0.1,
+  "behavior_mean_ttft_ms": 244.1018785949983,
+  "samples": 16000,
+  "val_r2": 0.7866503524032921
+ },
+ {
+  "logged_requests": 8000,
+  "joined": 8000,
+  "explore_frac": 0.10125,
+  "round": 2,
+  "epsilon": 0.1,
+  "behavior_mean_ttft_ms": 225.49710400262964,
+  "samples": 24000,
+  "val_r2": 0.7847614655518959
+ },
+ {
+  "logged_requests": 8000,
+  "joined": 8000,
+  "explore_frac": 0.1005,
+  "round": 3,
+  "epsilon": 0.1,
+  "behavior_mean_ttft_ms": 220.94213467987498,
+  "samples": 32000,
+  "val_r2": 0.7923945591034065
+ }
+]

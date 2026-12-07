@@ -1,0 +1,105 @@
+diff --git a/components/src/dynamo/common/configuration/groups/kv_router_args.py b/components/src/dynamo/common/configuration/groups/kv_router_args.py
+index d9228d66fc6..b4fd1322f9e 100644
+--- a/components/src/dynamo/common/configuration/groups/kv_router_args.py
++++ b/components/src/dynamo/common/configuration/groups/kv_router_args.py
+@@ -750,7 +750,7 @@ class KvRouterArgGroup(ArgGroup):
+                 "'wspt': weighted shortest processing time (Smith's rule) — optimizes average TTFT."
+             ),
+             arg_type=str,
+-            choices=["fcfs", "wspt"],
++            choices=["fcfs", "wspt", "eft"],
+             env=self.env,
+         )
+         add_negatable_bool_argument(
+diff --git a/lib/router/admission/src/profile.rs b/lib/router/admission/src/profile.rs
+index 45daca3fcdc..80d62fca0fc 100644
+--- a/lib/router/admission/src/profile.rs
++++ b/lib/router/admission/src/profile.rs
+@@ -32,6 +32,10 @@ pub enum RouterQueuePolicy {
+     Fcfs,
+     Lcfs,
+     Wspt,
++    /// Earliest ideal finish first: arrival plus the request's own prefill time at one worker's
++    /// prefill rate. Short requests go first, as under WSPT, but a long request's key is fixed,
++    /// so later short arrivals cannot pass it forever.
++    Eft,
+ }
+ 
+ impl fmt::Display for RouterQueuePolicy {
+@@ -41,6 +45,7 @@ impl fmt::Display for RouterQueuePolicy {
+             Self::Fcfs => f.write_str("fcfs"),
+             Self::Lcfs => f.write_str("lcfs"),
+             Self::Wspt => f.write_str("wspt"),
++            Self::Eft => f.write_str("eft"),
+         }
+     }
+ }
+@@ -54,8 +59,9 @@ impl FromStr for RouterQueuePolicy {
+             "fcfs" => Ok(Self::Fcfs),
+             "lcfs" => Ok(Self::Lcfs),
+             "wspt" => Ok(Self::Wspt),
++            "eft" => Ok(Self::Eft),
+             _ => Err(format!(
+-                "unknown queue policy: {s:?}, expected 'edf', 'fcfs', 'lcfs', or 'wspt'"
++                "unknown queue policy: {s:?}, expected 'edf', 'fcfs', 'lcfs', 'wspt', or 'eft'"
+             )),
+         }
+     }
+@@ -341,7 +347,7 @@ mod tests {
+             "random"
+                 .parse::<RouterQueuePolicy>()
+                 .unwrap_err()
+-                .contains("expected 'edf', 'fcfs', 'lcfs', or 'wspt'")
++                .contains("expected 'edf', 'fcfs', 'lcfs', 'wspt', or 'eft'")
+         );
+     }
+ }
+diff --git a/lib/router/admission/src/queue.rs b/lib/router/admission/src/queue.rs
+index 5ada2e1cb43..4be62815ae8 100644
+--- a/lib/router/admission/src/queue.rs
++++ b/lib/router/admission/src/queue.rs
+@@ -1349,7 +1349,10 @@ impl<T> PolicyQueue<T> {
+         let ordering_due_at = match queue_policy {
+             // An explicit deadline takes precedence over the class due time, earlier or later.
+             RouterQueuePolicy::Edf => due_at.or(class_due_at),
+-            RouterQueuePolicy::Fcfs | RouterQueuePolicy::Lcfs | RouterQueuePolicy::Wspt => due_at,
++            RouterQueuePolicy::Fcfs
++            | RouterQueuePolicy::Lcfs
++            | RouterQueuePolicy::Wspt
++            | RouterQueuePolicy::Eft => due_at,
+         };
+         let due =
+             ordering_due_at.map_or(DueKey::NONE, |due_at| DueKey::new(deadline_origin, due_at));
+@@ -1684,9 +1687,10 @@ fn make_entry<T>(
+         queue_policy_score(queue_policy, snapshot, arrival_offset_secs, priority_jump);
+     let strict_priority = match queue_policy {
+         RouterQueuePolicy::Edf => 0,
+-        RouterQueuePolicy::Fcfs | RouterQueuePolicy::Lcfs | RouterQueuePolicy::Wspt => {
+-            strict_priority
+-        }
++        RouterQueuePolicy::Fcfs
++        | RouterQueuePolicy::Lcfs
++        | RouterQueuePolicy::Wspt
++        | RouterQueuePolicy::Eft => strict_priority,
+     };
+     PolicyQueueEntry {
+         class_index,
+@@ -1716,9 +1720,18 @@ fn queue_policy_score(
+             (1.0 + priority_jump.max(0.0)) / snapshot.scheduling_cost_tokens as f64
+         }
+         RouterQueuePolicy::Lcfs => priority_jump.max(0.0) + arrival_offset_secs.max(0.0),
++        RouterQueuePolicy::Eft => {
++            priority_jump.max(0.0)
++                - arrival_offset_secs.max(0.0)
++                - snapshot.scheduling_cost_tokens as f64 / EFT_PREFILL_TOKENS_PER_SEC
++        }
+     }
+ }
+ 
++/// One worker's prefill rate for EFT ordering: an 8192-token pass of the mocker's timing model
++/// takes about 170 ms.
++const EFT_PREFILL_TOKENS_PER_SEC: f64 = 48_000.0;
++
+ fn queue_rejection<T>(class: &PolicyClassQueue<T>, worker_count: usize) -> Option<QueueRejection> {
+     // Limits scale from the current discovered endpoint count and intentionally
+     // compare only existing usage; the request that crosses a cap is accepted.

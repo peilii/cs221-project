@@ -1,0 +1,1 @@
+{"id":"chatcmpl-752b8556-eb54-45c5-aabe-6303808cdf4c","choices":[{"index":0,"message":{"content":"legclass pathULL","refusal":null,"role":"assistant"},"finish_reason":"length","logprobs":null}],"created":1795245133,"model":"Qwen/Qwen3-0.6B","object":"chat.completion","usage":{"prompt_tokens":10,"completion_tokens":4,"total_tokens":14,"prompt_tokens_details":{"cached_tokens":0}}}

@@ -1,0 +1,29 @@
+# Build outputs and caches
+target/
+__pycache__/
+*.pyc
+.kvroute/
+
+# Results: keep summaries and small result files; raw exports, logs and intermediates stay local.
+results/**
+!results/**/
+!results/**/*.md
+!results/**/*.json
+!results/**/*.csv
+!results/**/*.py
+!results/**/*.yaml
+!results/**/*.yml
+!results/**/*.png
+!results/**/*.txt
+!results/mooncake/toolagent/windows/*.jsonl
+results/**/aiperf/
+results/**/work/
+results/**/.work/
+results/**/logs/
+results/**/tune/
+results/**/_partial/
+results/**/_contaminated*/
+
+# Cluster job scripts and the runs they produced are not part of the published project.
+scripts/cluster/
+results/live_computelab/

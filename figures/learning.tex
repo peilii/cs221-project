@@ -1,0 +1,47 @@
+% How the learned routing policies are trained offline and evaluated.
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+  % Top row: collect decisions, then learn from them.
+  \node[plain, text width=2.3cm] (train) at (1.265, 1.6)
+    {\head{Training data}\\Mooncake: requests\\0--8,000; AgentX:\\training sessions};
+  \node[box, text width=3.4cm, anchor=south] (replay) at (4.645, 1.6)
+    {\head{Dynamo offline replay}\\real router code, mocker\\engines, virtual time};
+  \node[ours, text width=3.4cm, anchor=north] (replayx) at (replay.south)
+    {plugin: routes by a\\behavior policy; a random\\worker with probability $\varepsilon$;\\logs every candidate};
+  \node[plain, text width=2.6cm] (log) at (8.225, 1.6)
+    {\head{Decision log}\\features of every\\candidate, the pick,\\the request's TTFT};
+  \node[ours, text width=3.5cm, anchor=south] (mlp) at (12.035, 1.75)
+    {\head{MLP cost model}\\regress log TTFT on the\\chosen worker's features;\\DAgger-style rounds};
+  \node[ours, text width=3.5cm, anchor=north] (mdp) at (12.035, 1.45)
+    {\head{Per-worker MDP}\\value iteration, Monte\\Carlo, SARSA, Q-learning\\$\to$ a marginal-cost table};
+  \begin{scope}[on background layer]
+    \node[draw=dynline, dashed, line width=0.5pt, inner sep=4pt, fit={(mlp) (mdp)}] (learn) {};
+  \end{scope}
+
+  % Bottom row, right to left: run the learned policy and compare.
+  \node[ours, text width=3.5cm, anchor=north] (plugin) at ($(learn.south)+(0,-0.6)$)
+    {\head{cs221-learned-cost}\\MLP weights, or the table\\compiled exactly into a\\ReLU network};
+  \node[box, text width=3.5cm, anchor=east] (test) at ($(plugin.west)+(-0.8,0)$)
+    {\head{Held-out evaluation}\\Mooncake: 5 windows $\times$\\5 loads; AgentX: 16\\seeds, then live runs};
+  \node[plain, text width=3.0cm, anchor=east] (metrics) at ($(test.west)+(-0.8,0)$)
+    {\head{Metrics}\\TTFT mean, p90, p99 vs.\\the default router;\\regret; 3C miss split};
+
+  \draw[flow] (train.east) -- (train.east -| replay.west);
+  \draw[flow] (replay.east |- log.west) -- (log.west);
+  \draw[flow] (log.east) -- ++(0.25,0) |- (mlp.west);
+  \draw[flow] (log.east) -- ++(0.25,0) |- (mdp.west);
+  \draw[flow] (mlp.north) -- ++(0,0.4) -| node[lbl, pos=0.25, above]
+    {MLP: each round collects again, routing with the latest model} (replay.north);
+  \draw[flow] (learn.south) -- (plugin.north);
+  \draw[flow] (plugin.west) -- (test.east);
+  \draw[flow] (test.west) -- (metrics.east);
+
+  % Legend.
+  \node[box, swatch] (l1) at ($(metrics.south west)+(0.21,-0.45)$) {};
+  \node[anchor=west, lbl, text=ink] at (l1.east) {Dynamo, as shipped};
+  \node[ours, swatch] (l2) at ($(l1)+(2.6,0)$) {};
+  \node[anchor=west, lbl, text=ink] at (l2.east) {added by this project};
+\end{tikzpicture}
+\end{document}

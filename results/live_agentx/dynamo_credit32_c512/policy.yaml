@@ -1,0 +1,8 @@
+# Dynamo's default cost function with a high prefix-overlap credit: the best configuration found
+# by the router search loop that improves on Dynamo's default on both workloads (results/loop/).
+worker_selection:
+  prefill:
+    type: dynamo-default-cost-fn
+    parameters:
+      overlap_score_credit: 32
+      prefill_load_scale: 1

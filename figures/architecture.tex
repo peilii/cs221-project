@@ -1,0 +1,63 @@
+% Where the routing policy sits in a disaggregated Dynamo deployment.
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+  \def\cw{2.7cm}
+  % Router stages (gray) with this project's levers under them (blue).
+  \node[box, text width=\cw, anchor=north] (tracker) at (4.07, 2.35)
+    {\head{Load tracker}\\in-flight prefill and\\requests, per worker};
+  \node[ours, text width=\cw, anchor=north] (trackerx) at (tracker.south)
+    {progress-aware load:\\a running prefill\\counts less over time};
+  \node[box, text width=\cw, anchor=north] (indexer) at (7.47, 2.35)
+    {\head{KV indexer}\\prefix blocks cached\\on each worker, kept\\current by KV events};
+  \node[box, text width=\cw, anchor=north] (queue) at (4.07, -0.25)
+    {\head{Router queue}\\holds requests while\\all workers are busy};
+  \node[ours, text width=\cw, anchor=north] (queuex) at (queue.south)
+    {busy threshold 0.25;\\WSPT: fewest uncached\\first; bypass $\geq$64k};
+  \node[box, text width=\cw, anchor=north] (select) at (7.47, -0.25)
+    {\head{Worker selection}\\one cost per worker;\\the lowest cost wins};
+  \node[ours, text width=\cw, anchor=north] (selectx) at (select.south)
+    {cs221-learned-cost\\plugin: an MLP cost,\\or an MDP Q table};
+  \begin{scope}[on background layer]
+    \node[draw=dynline, line width=0.6pt, fill=white, inner xsep=6pt, inner ysep=6pt,
+          fit={(tracker) (indexer) (queuex) (selectx) ($(tracker.north)+(0,0.42)$)}] (router) {};
+  \end{scope}
+  \node[anchor=north west, inner sep=0pt] at ([shift={(6pt,-5pt)}]router.north west)
+    {\head{Dynamo KV router, prefill side}};
+
+  % Requests in, engines out.
+  \node[plain, text width=1.9cm] (src) at (1.06, 0 |- select.center)
+    {\head{Requests}\\trace replay,\\virtual time;\\or AIPerf, live};
+  \node[plain, text width=2.0cm, anchor=west] (prefill) at ($(router.east |- select.center)+(1.05,0)$)
+    {\head{Prefill pool}\\mocker engines\\with KV caches};
+  \node[plain, text width=2.0cm, anchor=north] (decode) at ($(prefill.south)+(0,-0.8)$)
+    {\head{Decode pool}\\mocker engines;\\Dynamo's decode\\router picks one};
+  \begin{scope}[on background layer]
+    \foreach \n in {prefill, decode}
+      \foreach \d in {0.16, 0.08}
+        \draw[draw=dynline, fill=white, line width=0.6pt]
+          ($(\n.south west)+(\d,\d)$) rectangle ($(\n.north east)+(\d,\d)$);
+  \end{scope}
+
+  % Request path.
+  \draw[flow] (src.east) -- (src.east -| queue.west);
+  \draw[flow] (queue.east) -- (select.west);
+  \draw[flow] (select.east) -- node[lbl, above, align=center] {chosen\\worker} (prefill.west);
+  \draw[flow] (prefill.south) -- node[lbl, right] {KV transfer} (decode.north);
+  \draw[flow] (decode.east) -- ++(0.38,0) node[right, inner sep=1.5pt, align=left] {first\\token};
+  % State the router reads.
+  \draw[flow] (trackerx.south) -- node[lbl, right] {busy?} (queue.north);
+  \draw[flow] (trackerx.east) -| node[lbl, pos=0.25, below] {load} ([xshift=-0.55cm]select.north);
+  \draw[flow] ([xshift=0.55cm]indexer.south) -- node[lbl, right, align=left] {cached\\prefix}
+    ([xshift=0.55cm]select.north);
+  \draw[feed] ($(prefill.north)+(0.16,0.16)$) |- node[lbl, pos=0.75, above] {KV events}
+    (indexer.east);
+
+  % Legend.
+  \node[box, swatch] (l1) at (0.25, 2.2) {};
+  \node[anchor=west, lbl, text=ink, align=left] at (l1.east) {Dynamo,\\as shipped};
+  \node[ours, swatch] (l2) at (0.25, 1.45) {};
+  \node[anchor=west, lbl, text=ink, align=left] at (l2.east) {set or added\\by this project};
+\end{tikzpicture}
+\end{document}

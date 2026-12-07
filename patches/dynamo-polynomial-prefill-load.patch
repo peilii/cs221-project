@@ -1,0 +1,192 @@
+diff --git a/components/src/dynamo/common/configuration/groups/ais_perf_args.py b/components/src/dynamo/common/configuration/groups/ais_perf_args.py
+index de97ac569d4..52fe90f36d1 100644
+--- a/components/src/dynamo/common/configuration/groups/ais_perf_args.py
++++ b/components/src/dynamo/common/configuration/groups/ais_perf_args.py
+@@ -95,6 +95,18 @@ class AisPerfConfigBase(ConfigBase):
+             return value, AIS_PERF_MODEL_ENV
+         return None, None
+ 
++    def has_ais_perf_model_input(self) -> bool:
++        """Whether any AIS perf model input is given. Without one, the prefill load model
++        decays in-flight prefill with the mocker's polynomial timing."""
++        value, _ = self.new_ais_perf_input()
++        if value is not None or getattr(self, "ais_perf_config", None) is not None:
++            return True
++        return bool(self.old_ais_perf_inputs()) or any(
++            getattr(self, "ais_" + name, None) is not None
++            for name, (_, _, key) in _FIELDS.items()
++            if key is not None
++        )
++
+     def old_ais_perf_inputs(self) -> list[str]:
+         """Return the names of the old AIS inputs that are set.
+ 
+diff --git a/components/src/dynamo/frontend/frontend_args.py b/components/src/dynamo/frontend/frontend_args.py
+index e29873fe1a3..19d4d061381 100644
+--- a/components/src/dynamo/frontend/frontend_args.py
++++ b/components/src/dynamo/frontend/frontend_args.py
+@@ -359,7 +359,8 @@ class FrontendConfig(RouterConfigBase, KvRouterConfigBase, AisPerfConfigBase):
+                     "--router-prefill-load-model=ais currently requires "
+                     "--dyn-chat-processor=dynamo"
+                 )
+-            self.ais_perf_kwargs()
++            if self.has_ais_perf_model_input():
++                self.ais_perf_kwargs()
+             if not self.router_track_prefill_tokens:
+                 raise ValueError(
+                     "--router-prefill-load-model=ais requires "
+diff --git a/components/src/dynamo/frontend/main.py b/components/src/dynamo/frontend/main.py
+index 9f8cf454ce4..9767c4c4dee 100644
+--- a/components/src/dynamo/frontend/main.py
++++ b/components/src/dynamo/frontend/main.py
+@@ -545,7 +545,7 @@ async def async_main():
+             config, chat_processor_provider
+         )
+ 
+-    if config.router_prefill_load_model == "ais":
++    if config.router_prefill_load_model == "ais" and config.has_ais_perf_model_input():
+         kwargs["ais_perf_config"] = AisPerfConfig(**config.ais_perf_kwargs())
+ 
+     e = EntrypointArgs(EngineType.Dynamic, **kwargs)
+diff --git a/components/src/dynamo/replay/api.py b/components/src/dynamo/replay/api.py
+index 7bc760aee30..eec2725a617 100644
+--- a/components/src/dynamo/replay/api.py
++++ b/components/src/dynamo/replay/api.py
+@@ -200,10 +200,8 @@ def _perf_model_inputs(
+             # which keyword it is about.
+             raise ValueError(f"router_ais_perf_model: {error}") from error
+         native_config = AisPerfConfig(config=router_perf_model)
+-    elif ais_perf_config is None and ais_load_model:
+-        raise ValueError(
+-            "router_prefill_load_model='ais' requires router_ais_perf_model="
+-        )
++    # Without router_ais_perf_model, router_prefill_load_model='ais' decays in-flight prefill
++    # with the mocker's polynomial timing (the native replay supplies that estimator).
+     if ais_perf_model is not None:
+         engine_args = {
+             "extra_engine_args": extra_engine_args,
+diff --git a/lib/bindings/python/rust/llm/ais_callback.rs b/lib/bindings/python/rust/llm/ais_callback.rs
+index 8c4906312cd..1fa463e144a 100644
+--- a/lib/bindings/python/rust/llm/ais_callback.rs
++++ b/lib/bindings/python/rust/llm/ais_callback.rs
+@@ -191,6 +191,50 @@ pub(super) fn create_ais_callback(
+     ))
+ }
+ 
++/// Prefill duration from the mocker's built-in polynomial timing, for routers in front of mocker
++/// engines that use it: the same per-pass formula, with prefill chunked into passes of
++/// `chunk_tokens` (the mocker's `max_num_batched_tokens`). It lets the prefill load model decay
++/// in-flight prefill without an AIS perf model.
++pub(super) struct PolynomialPrefillLoadEstimator {
++    chunk_tokens: usize,
++}
++
++impl PolynomialPrefillLoadEstimator {
++    pub(super) const DEFAULT_CHUNK_TOKENS: usize = 8_192;
++
++    fn pass_ms(tokens: f64) -> f64 {
++        4.209989e-07 * tokens * tokens + 1.518344e-02 * tokens + 1.650142e+01
++    }
++}
++
++impl PrefillLoadEstimator for PolynomialPrefillLoadEstimator {
++    fn predict_prefill_duration(
++        &self,
++        batch_size: usize,
++        effective_isl: usize,
++        _prefix: usize,
++    ) -> anyhow::Result<std::time::Duration> {
++        let tokens = batch_size.saturating_mul(effective_isl);
++        if tokens == 0 {
++            return Ok(std::time::Duration::ZERO);
++        }
++        let chunk = self.chunk_tokens.max(1);
++        let full_passes = (tokens / chunk) as f64;
++        let remainder = tokens % chunk;
++        let mut ms = full_passes * Self::pass_ms(chunk as f64);
++        if remainder > 0 {
++            ms += Self::pass_ms(remainder as f64);
++        }
++        Ok(std::time::Duration::from_secs_f64(ms / 1e3))
++    }
++}
++
++pub(super) fn polynomial_prefill_load_estimator() -> Arc<dyn PrefillLoadEstimator> {
++    Arc::new(PolynomialPrefillLoadEstimator {
++        chunk_tokens: PolynomialPrefillLoadEstimator::DEFAULT_CHUNK_TOKENS,
++    })
++}
++
+ #[cfg_attr(not(feature = "ais-forward-pass"), allow(unused_variables))]
+ pub(super) fn create_ais_prefill_load_estimator(
+     _py: Python<'_>,
+diff --git a/lib/bindings/python/rust/llm/entrypoint.rs b/lib/bindings/python/rust/llm/entrypoint.rs
+index d9f222c643c..c1e5c3ac185 100644
+--- a/lib/bindings/python/rust/llm/entrypoint.rs
++++ b/lib/bindings/python/rust/llm/entrypoint.rs
+@@ -41,7 +41,7 @@ use dynamo_scheduler::host::{
+ };
+ use dynamo_worker_selection::host::ConditionalDisaggPolicyKind as RsConditionalDisaggPolicyKind;
+ 
+-use super::ais_callback::create_ais_prefill_load_estimator;
++use super::ais_callback::{create_ais_prefill_load_estimator, polynomial_prefill_load_estimator};
+ use super::replay::{
+     materialize_mocker_config, mocker_config_from_json, mocker_config_from_python,
+ };
+@@ -865,13 +865,21 @@ async fn select_engine(
+         EngineType::Dynamic => {
+             //  Convert Python chat engine factory to Rust callback
+             let chat_engine_factory = args.chat_engine_factory.map(py_engine_factory_to_callback);
+-            let prefill_load_estimator = args
+-                .ais_perf_config
+-                .as_ref()
+-                .map(|config| {
+-                    Python::with_gil(|py| create_ais_prefill_load_estimator(py, config.config()))
+-                })
+-                .transpose()?;
++            let load_model_enabled = args.router_config.as_ref().is_some_and(|config| {
++                config
++                    .kv_router_config
++                    .inner()
++                    .router_prefill_load_model
++                    .is_enabled()
++            });
++            let prefill_load_estimator = match args.ais_perf_config.as_ref() {
++                Some(config) => Some(Python::with_gil(|py| {
++                    create_ais_prefill_load_estimator(py, config.config())
++                })?),
++                // No AIS perf model: decay with the mocker's polynomial timing.
++                None if load_model_enabled => Some(polynomial_prefill_load_estimator()),
++                None => None,
++            };
+             RsEngineConfig::Dynamic {
+                 model: Box::new(local_model),
+                 chat_engine_factory,
+diff --git a/lib/bindings/python/rust/llm/replay.rs b/lib/bindings/python/rust/llm/replay.rs
+index 31ea7ba98ef..7a896b3f850 100644
+--- a/lib/bindings/python/rust/llm/replay.rs
++++ b/lib/bindings/python/rust/llm/replay.rs
+@@ -30,7 +30,9 @@ use serde::Serialize;
+ use serde_json::json;
+ use uuid::Uuid;
+ 
+-use super::ais_callback::{create_ais_callback, create_ais_prefill_load_estimator};
++use super::ais_callback::{
++    create_ais_callback, create_ais_prefill_load_estimator, polynomial_prefill_load_estimator,
++};
+ use super::entrypoint::{AisPerfConfig, KvRouterConfig, normalize_ais_perf_config, to_pyerr};
+ 
+ #[derive(Debug, Serialize)]
+@@ -1653,9 +1655,9 @@ fn load_replay_prefill_load_estimator(
+     }
+ 
+     let Some(ais_perf_config) = ais_perf_config else {
+-        return Err(PyException::new_err(
+-            "router_prefill_load_model='ais' requires ais_perf_config",
+-        ));
++        // No AIS perf model: decay with the mocker's polynomial timing, which the replayed
++        // engines use when no perf model is configured.
++        return Ok(Some(polynomial_prefill_load_estimator()));
+     };
+     Ok(Some(create_ais_prefill_load_estimator(
+         py,

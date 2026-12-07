@@ -1,0 +1,126 @@
+{
+ "rows": {
+  "20p10d_default": {
+   "local": 100821.5347633817,
+   "tier": 0.0,
+   "conflict": 2491.3685543855418,
+   "capacity": 1.0336856073472782,
+   "compulsory": 5400.8048037942735,
+   "ttft_ms": 230.45511880688676,
+   "label": "20P/10D default",
+   "seeds": 2
+  },
+  "8p6d_default": {
+   "local": 97992.24615944733,
+   "tier": 0.0,
+   "conflict": 3416.310042748657,
+   "capacity": 8.332693165372678,
+   "compulsory": 5489.681805577045,
+   "ttft_ms": 526.4303442134716,
+   "label": "8P/6D default",
+   "seeds": 2
+  },
+  "8p6d_improved": {
+   "local": 100409.45693680497,
+   "tier": 0.0,
+   "conflict": 1029.0291702220675,
+   "capacity": 0.974253786764949,
+   "compulsory": 5573.754148468727,
+   "ttft_ms": 314.84485456241134,
+   "label": "8P/6D improved router",
+   "seeds": 2
+  },
+  "8p6d_store": {
+   "local": 97713.2476867997,
+   "tier": 3733.2628764380315,
+   "conflict": 1.081532914684013,
+   "capacity": 0.9681598954651935,
+   "compulsory": 5588.903514418293,
+   "ttft_ms": 290.0766485066265,
+   "label": "8P/6D default + host tier & peer pulls",
+   "seeds": 2
+  },
+  "6p6d_default": {
+   "local": 84561.14782556581,
+   "tier": 0.0,
+   "conflict": 12472.495460915932,
+   "capacity": 6210.19692064662,
+   "compulsory": 5650.828152564185,
+   "ttft_ms": 5717.142756680958,
+   "label": "6P/6D default",
+   "seeds": 2
+  },
+  "6p6d_host": {
+   "local": 92609.57838568921,
+   "tier": 4574.696028589677,
+   "conflict": 4288.979078349423,
+   "capacity": 64.39540731165187,
+   "compulsory": 5487.407030110095,
+   "ttft_ms": 797.5015738423401,
+   "label": "6P/6D default + host tier",
+   "seeds": 2
+  }
+ },
+ "checks": {
+  "20p10d_default_s0.json.gz": {
+   "n": 4484,
+   "unmatched": 0,
+   "reused_beyond_seen": 4
+  },
+  "20p10d_default_s1.json.gz": {
+   "n": 4496,
+   "unmatched": 0,
+   "reused_beyond_seen": 3
+  },
+  "8p6d_default_s0.json.gz": {
+   "n": 3642,
+   "unmatched": 0,
+   "reused_beyond_seen": 4
+  },
+  "8p6d_default_s1.json.gz": {
+   "n": 3620,
+   "unmatched": 0,
+   "reused_beyond_seen": 4
+  },
+  "8p6d_improved_s0.json.gz": {
+   "n": 3671,
+   "unmatched": 0,
+   "reused_beyond_seen": 4
+  },
+  "8p6d_improved_s1.json.gz": {
+   "n": 3624,
+   "unmatched": 0,
+   "reused_beyond_seen": 4
+  },
+  "8p6d_store_s0.json.gz": {
+   "n": 3673,
+   "unmatched": 0,
+   "reused_beyond_seen": 4
+  },
+  "8p6d_store_s1.json.gz": {
+   "n": 3665,
+   "unmatched": 0,
+   "reused_beyond_seen": 4
+  },
+  "6p6d_default_s0.json.gz": {
+   "n": 3209,
+   "unmatched": 0,
+   "reused_beyond_seen": 0
+  },
+  "6p6d_default_s1.json.gz": {
+   "n": 3307,
+   "unmatched": 0,
+   "reused_beyond_seen": 1
+  },
+  "6p6d_host_s0.json.gz": {
+   "n": 3633,
+   "unmatched": 0,
+   "reused_beyond_seen": 2
+  },
+  "6p6d_host_s1.json.gz": {
+   "n": 3590,
+   "unmatched": 0,
+   "reused_beyond_seen": 3
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"id":"chatcmpl-2c70da40-d19a-4358-9143-00762cbed36f","choices":[{"index":0,"message":{"content":"<?arrBox act","refusal":null,"role":"assistant"},"finish_reason":"length","logprobs":null}],"created":1795724397,"model":"Qwen/Qwen3-0.6B","object":"chat.completion","usage":{"prompt_tokens":10,"completion_tokens":4,"total_tokens":14,"prompt_tokens_details":{"cached_tokens":0}}}

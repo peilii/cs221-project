@@ -1,0 +1,70 @@
+% Routing as a per-worker MDP: one routing decision, and the definitions.
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\colorlet{uncachedfill}{uncached!70!white}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+  \node[plain, text width=8.2cm] (req) at (4.3, 5.05)
+    {\head{A new request arrives.}\enspace On worker $w$, part of its prompt may already be
+     cached; the other $u_w$ tokens must be prefilled.};
+
+  % Three prefill workers: queued prefill (gray blocks; one per request in prefill) and the new
+  % request's prompt split into cached prefix and uncached tokens on that worker.
+  \foreach \k/\x in {1/1.39, 2/4.3, 3/7.21} {
+    \node[box, minimum width=2.78cm, minimum height=1.85cm, anchor=north] (w\k) at (\x, 4.38) {};
+    \node[inner sep=0pt] at ($(w\k.north west)+(1.39,-0.22)$) {\head{worker $w_{\k}$}};
+    \node[lbl, anchor=west] at ($(w\k.north west)+(0.08,-0.62)$) {queued};
+    \node[lbl, anchor=west] at ($(w\k.north west)+(0.08,-1.05)$) {request};
+    \node[inner sep=0pt] at ($(w\k.north west)+(1.39,-1.56)$) {$s_{\k} = (L_{\k},\, n_{\k})$};
+  }
+  % worker 1: one long prefill running; holds most of the prompt
+  \fill[queued] ($(w1.north west)+(0.95,-0.73)$) rectangle ++(1.6,0.22);
+  \fill[cached] ($(w1.north west)+(0.95,-1.16)$) rectangle ++(1.2,0.22);
+  \fill[uncachedfill] ($(w1.north west)+(2.15,-1.16)$) rectangle ++(0.4,0.22)
+    node[midway, font=\lblsize] {$u_1$};
+  % worker 2: idle; holds none of the prompt
+  \node[lbl, anchor=west] at ($(w2.north west)+(0.95,-0.62)$) {idle};
+  \fill[uncachedfill] ($(w2.north west)+(0.95,-1.16)$) rectangle ++(1.6,0.22)
+    node[midway, font=\lblsize] {$u_2$};
+  % worker 3: three short prefills; holds part of the prompt
+  \foreach \a/\b in {0.95/1.38, 1.43/1.83, 1.88/2.42}
+    \fill[queued] ($(w3.north west)+(\a,-0.73)$) rectangle ($(w3.north west)+(\b,-0.51)$);
+  \fill[cached] ($(w3.north west)+(0.95,-1.16)$) rectangle ++(0.65,0.22);
+  \fill[uncachedfill] ($(w3.north west)+(1.6,-1.16)$) rectangle ++(0.95,0.22)
+    node[midway, font=\lblsize] {$u_3$};
+
+  % Marginal cost of each candidate, then the pick.
+  \foreach \k in {1,2,3} {
+    \node[ours, text width=2.55cm, anchor=north] (d\k) at ($(w\k.south)+(0,-0.42)$)
+      {$\Delta_{\k} = Q(s_{\k}, \mathrm{none})$\\$-\; Q(s_{\k}, u_{\k})$};
+    \draw[flow] (w\k.south) -- (d\k.north);
+  }
+  \node[plain, text width=8.2cm, anchor=north] (pick) at ($(d2.south)+(0,-0.42)$)
+    {route the request to the worker with the lowest $\Delta_w$:\\
+     its action is $a_w = u_w$; every other worker's is $a_w = \mathrm{none}$};
+  \foreach \k in {1,2,3}
+    \draw[flow] (d\k.south) -- (d\k.south |- pick.north);
+
+  % Legend for the bars.
+  \node[queued, fill=queued, swatch] (l1) at ($(pick.south west)+(0.25,-0.38)$) {};
+  \node[anchor=west, lbl, text=ink] at (l1.east) {queued prefill, one block per request};
+  \node[swatch, fill=cached] (l2) at ($(l1)+(4.75,0)$) {};
+  \node[anchor=west, lbl, text=ink] at (l2.east) {cached prefix};
+  \node[swatch, fill=uncachedfill] (l3) at ($(l2)+(2.05,0)$) {};
+  \node[anchor=west, lbl, text=ink] at (l3.east) {uncached};
+
+  % Definitions.
+  \node[plain, text width=4.55cm, align=left, anchor=north west, inner sep=5pt] (defs)
+    at ($(req.north east)+(0.55,0)$)
+    {\head{One MDP per prefill worker}\\[3pt]
+     \textbf{State} $s_w$: the worker's queued prefill tokens $L_w$ and requests in prefill
+     $n_w$, bucketed. Variant: add its cache lead for the request.\\[3pt]
+     \textbf{Action} $a_w$: $u_w$, bucketed, if the request goes to $w$; else none.\\[3pt]
+     \textbf{Reward} $r_w$: minus the seconds requests spend queued or in prefill on $w$ until
+     the next decision.\\[3pt]
+     \textbf{Cluster}: $Q(x, a) = \sum_w Q(s_w, a_w)$, one table shared by all workers, so
+     $\Delta_w$ is what $w$ adds by taking the request.\\[3pt]
+     \textbf{Learned} offline from logged replays with value iteration, Monte Carlo, SARSA
+     and Q-learning; the table runs in the router as an exact ReLU network.};
+\end{tikzpicture}
+\end{document}

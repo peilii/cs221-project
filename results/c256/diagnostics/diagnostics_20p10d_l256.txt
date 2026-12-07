@@ -1,0 +1,30 @@
+== analyze
+== kv_default: warmup queued 0.0% mean wait 0.0 ms | steady queued 0.00% mean wait 0.00 ms
+   steady n=10879 mean 158 p90 298 p99 1583
+   uncached    0-2    k n= 6073 share  55.8% ttft mean      55 p99     277  queued  0.00% wait mean    0.0
+   uncached    2-8    k n= 3382 share  31.1% ttft mean     106 p99     539  queued  0.00% wait mean    0.0
+   uncached    8-16   k n=  596 share   5.5% ttft mean     265 p99     457  queued  0.00% wait mean    0.0
+   uncached   16-32   k n=  395 share   3.6% ttft mean     498 p99     730  queued  0.00% wait mean    0.0
+   uncached   32-64   k n=  249 share   2.3% ttft mean     953 p99    1330  queued  0.00% wait mean    0.0
+   uncached   64-1000000k n=  184 share   1.7% ttft mean    2375 p99    8381  queued  0.00% wait mean    0.0
+== best: warmup queued 2.1% mean wait 1.2 ms | steady queued 0.02% mean wait 0.00 ms
+   steady n=10883 mean 148 p90 283 p99 1490
+   uncached    0-2    k n= 6087 share  55.9% ttft mean      54 p99     272  queued  0.02% wait mean    0.0
+   uncached    2-8    k n= 3404 share  31.3% ttft mean     102 p99     318  queued  0.03% wait mean    0.0
+   uncached    8-16   k n=  595 share   5.5% ttft mean     267 p99     654  queued  0.00% wait mean    0.0
+   uncached   16-32   k n=  407 share   3.7% ttft mean     493 p99     690  queued  0.00% wait mean    0.0
+   uncached   32-64   k n=  236 share   2.2% ttft mean     947 p99    1322  queued  0.00% wait mean    0.0
+   uncached   64-1000000k n=  154 share   1.4% ttft mean    2291 p99    8380  queued  0.00% wait mean    0.0
+== tail
+kv_default 32-64k n= 249 ttft    953 | router wait   0.1 | engine    937 = ideal own    930 + contention     7 | after prefill    16 | overlapping prefills 0.2, in flight at admit 0.00 (0% admitted onto busy worker)
+kv_default 64k+   n= 184 ttft   2375 | router wait   0.0 | engine   2358 = ideal own   2353 + contention     6 | after prefill    16 | overlapping prefills 0.2, in flight at admit 0.00 (0% admitted onto busy worker)
+best       32-64k n= 236 ttft    947 | router wait   2.6 | engine    929 = ideal own    922 + contention     7 | after prefill    16 | overlapping prefills 0.2, in flight at admit 0.01 (1% admitted onto busy worker)
+best       64k+   n= 154 ttft   2291 | router wait   0.0 | engine   2275 = ideal own   2270 + contention     5 | after prefill    16 | overlapping prefills 0.2, in flight at admit 0.00 (0% admitted onto busy worker)
+== misses
+kv_default 64k+ uncached n=184: routed away from a better-cached worker 23% (regret = 23.3% of their uncached tokens); session's previous request on same worker 20%, other worker 59%, none seen 21%
+best       64k+ uncached n=154: routed away from a better-cached worker 8% (regret = 5.6% of their uncached tokens); session's previous request on same worker 19%, other worker 56%, none seen 25%
+== demand
+seed 0: 9.07 req/s, uncached 6.0k/req, out 959 tok/req | prefill busy workers: ideal 1.19, engine-time 1.20 | decode: in-flight 100 req (p95 147), KV 15.8M tokens = 0.99 workers (p95 1.53), decode time 10.1 s/req
+seed 1: 9.11 req/s, uncached 5.9k/req, out 948 tok/req | prefill busy workers: ideal 1.19, engine-time 1.20 | decode: in-flight 101 req (p95 147), KV 15.9M tokens = 0.99 workers (p95 1.58), decode time 9.9 s/req
+seed 2: 8.62 req/s, uncached 6.4k/req, out 1005 tok/req | prefill busy workers: ideal 1.22, engine-time 1.23 | decode: in-flight 100 req (p95 136), KV 16.1M tokens = 1.00 workers (p95 1.44), decode time 10.6 s/req
+seed 3: 9.47 req/s, uncached 5.9k/req, out 911 tok/req | prefill busy workers: ideal 1.23, engine-time 1.25 | decode: in-flight 96 req (p95 137), KV 14.7M tokens = 0.92 workers (p95 1.40), decode time 9.3 s/req

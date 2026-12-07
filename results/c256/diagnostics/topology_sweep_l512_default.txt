@@ -1,0 +1,12 @@
+  512   4P/4 D  req/s   0.73  TTFT mean   250766 p90   277661 p99   286047 | prefill util  31.6%  engine ms   1726 | decode KV  10.4% (p95  17.6%)  decode wait ms       5  out tok/s/decode-worker    154
+  512   4P/6 D  req/s   0.71  TTFT mean   256092 p90   276294 p99   282546 | prefill util  31.6%  engine ms   1778 | decode KV   5.1% (p95   7.4%)  decode wait ms       4  out tok/s/decode-worker    118
+  512   4P/8 D  req/s   0.79  TTFT mean   249951 p90   270821 p99   273798 | prefill util  32.0%  engine ms   1615 | decode KV   3.6% (p95   5.6%)  decode wait ms       3  out tok/s/decode-worker     93
+  512   6P/4 D  req/s  10.18  TTFT mean     3218 p90     7489 p99    10629 | prefill util 106.1%  engine ms    626 | decode KV  76.5% (p95  91.2%)  decode wait ms      16  out tok/s/decode-worker   2025
+  512   6P/6 D  req/s  10.70  TTFT mean     6896 p90    13669 p99    19680 | prefill util 121.4%  engine ms    681 | decode KV  41.9% (p95  56.0%)  decode wait ms      12  out tok/s/decode-worker   1542
+  512   6P/8 D  req/s  10.79  TTFT mean    10140 p90    21593 p99    32973 | prefill util 128.6%  engine ms    715 | decode KV  25.8% (p95  36.4%)  decode wait ms       9  out tok/s/decode-worker   1233
+  512   8P/4 D  req/s  10.77  TTFT mean      477 p90     1279 p99     5638 | prefill util  28.7%  engine ms    213 | decode KV  80.1% (p95  93.3%)  decode wait ms      16  out tok/s/decode-worker   2131
+  512   8P/6 D  req/s  12.14  TTFT mean      529 p90     1383 p99     6185 | prefill util  34.7%  engine ms    229 | decode KV  48.2% (p95  58.8%)  decode wait ms      13  out tok/s/decode-worker   1712
+  512   8P/8 D  req/s  13.56  TTFT mean      607 p90     1989 p99     6122 | prefill util  40.6%  engine ms    240 | decode KV  33.0% (p95  42.7%)  decode wait ms      10  out tok/s/decode-worker   1486
+  512  12P/4 D  req/s  10.82  TTFT mean      264 p90      570 p99     2500 | prefill util  15.6%  engine ms    173 | decode KV  80.4% (p95  94.2%)  decode wait ms      16  out tok/s/decode-worker   2141
+  512  12P/6 D  req/s  12.27  TTFT mean      261 p90      612 p99     2641 | prefill util  17.9%  engine ms    175 | decode KV  48.6% (p95  59.0%)  decode wait ms      13  out tok/s/decode-worker   1723
+  512  12P/8 D  req/s  13.64  TTFT mean      413 p90     1287 p99     3987 | prefill util  27.5%  engine ms    242 | decode KV  33.2% (p95  43.0%)  decode wait ms      10  out tok/s/decode-worker   1494

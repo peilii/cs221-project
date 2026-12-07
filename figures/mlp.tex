@@ -1,0 +1,58 @@
+% The learned MLP router: input, algorithm, output for one routing decision.
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+  % Column headers.
+  \node[font=\footnotesize\bfseries, text=ink] at (1.6, 3.55) {Input};
+  \node[font=\footnotesize\bfseries, text=ink] at (6.25, 3.55) {Algorithm};
+  \node[font=\footnotesize\bfseries, text=ink] at (10.55, 3.55) {Output};
+
+  % Input: one feature vector per candidate prefill worker.
+  \foreach \k/\y in {1/2.55, 2/1.55, 3/0.25} {
+    \node[plain, text width=2.9cm, minimum height=0.72cm] (x\k) at (1.6, \y) {};
+  }
+  \node[align=left, text=ink, font=\scriptsize] at (x1) {$x_1$: request + worker $w_1$};
+  \node[align=left, text=ink, font=\scriptsize] at (x2) {$x_2$: request + worker $w_2$};
+  \node[align=left, text=ink, font=\scriptsize] at (x3) {$x_N$: request + worker $w_N$};
+  \node[text=soft, align=center, inner sep=0pt] at (1.6, 0.92) {\textbf{.}\\[-4pt]\textbf{.}\\[-4pt]\textbf{.}};
+  \node[plain, text width=3.3cm, anchor=north, align=left] (feat) at (1.6, -0.35)
+    {\head{15 features per worker}\\[1pt]
+     \textbf{cache:} prompt length; cached/uncached tokens on $w$\\
+     \textbf{worker load:} queued prefill; requests in prefill\\
+     \textbf{cluster:} mean load; idle share};
+  \draw[feed] (x3.south) -- (feat.north);
+
+  % Algorithm: the same MLP scores every candidate.
+  \foreach \k/\y in {1/2.55, 2/1.55, 3/0.25} {
+    \node[ours, text width=3.3cm, minimum height=0.72cm] (m\k) at (6.25, \y)
+      {MLP $f_\theta$:\enspace 15 $\to$ 32 $\to$ 32 $\to$ 1};
+    \draw[flow] (x\k.east) -- (m\k.west);
+  }
+  \node[text=soft, align=center, inner sep=0pt] at (6.25, 0.92) {\textbf{.}\\[-4pt]\textbf{.}\\[-4pt]\textbf{.}};
+  \node[lbl, anchor=south] at (m1.north) {same weights for every worker};
+
+  % Predicted cost per worker.
+  \foreach \k/\n in {1/1, 2/2, 3/N} {
+    \node[base, anchor=west] (c\k) at ($(m\k.east)+(0.55,0)$) {$\hat c_{\n} = f_\theta(x_{\n})$};
+    \draw[flow] (m\k.east) -- (c\k.west);
+  }
+  \node[lbl, anchor=south] at (c1.north) {predicted log TTFT};
+
+  % Output: pick the lowest predicted cost.
+  \node[ours, text width=2.3cm, minimum height=1.0cm] (pick) at (11.45, 1.4)
+    {\head{Route to}\\$\arg\min_w \hat c_w$};
+  \foreach \k in {1,2,3} \draw[flow] (c\k.east) -- (pick.west);
+
+  % Training, below the algorithm column.
+  \node[box, text width=6.9cm, anchor=north, align=left] (train) at (8.35, -0.6)
+    {\head{Training (offline, in replay)}\\[1pt]
+     \textbf{label:} log(TTFT on the chosen worker $-$ time waited\\
+     in the router queue); only the chosen worker gets a label\\
+     \textbf{data:} 4 DAgger-style rounds; round 0 routes by a hand-\\
+     written cost with $\varepsilon = 0.3$, later rounds by the latest MLP\\
+     with $\varepsilon = 0.1$; decisions pooled, 8k $\to$ 32k};
+  \draw[feed] (train.north -| m3.south) -- (m3.south)
+    node[lbl, pos=0.45, right] {fit $\theta$ (Adam, squared error)};
+\end{tikzpicture}
+\end{document}

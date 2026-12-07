@@ -1,0 +1,56 @@
+% The MLP routing cost model: network structure, and how the router uses its output.
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\usetikzlibrary{decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,
+    unit/.style={circle, draw=ourline, line width=0.6pt, minimum size=0.42cm, inner sep=0pt},
+    inunit/.style={unit, fill=white},
+    hidunit/.style={unit, fill=ourfill},
+    edge/.style={draw=dynline!55, line width=0.25pt},
+    dots/.style={text=soft, align=center, inner sep=0pt}]
+
+  % Columns: x position and the y positions of the drawn units (dots stand for the rest).
+  \def\yin{2.0, 1.4, 0.8, -0.8, -1.4}
+  \def\yhid{2.3, 1.7, 1.1, -0.9, -1.5, -2.1}
+
+  \foreach \y [count=\i] in \yin   \node[inunit]  (i\i) at (3.6, \y) {};
+  \foreach \y [count=\i] in \yhid  \node[hidunit] (a\i) at (5.8, \y) {};
+  \foreach \y [count=\i] in \yhid  \node[hidunit] (b\i) at (8.0, \y) {};
+  \node[hidunit] (o) at (10.0, 0.1) {};
+
+  \begin{scope}[on background layer]
+    \foreach \i in {1,...,5} \foreach \j in {1,...,6} \draw[edge] (i\i) -- (a\j);
+    \foreach \i in {1,...,6} \foreach \j in {1,...,6} \draw[edge] (a\i) -- (b\j);
+    \foreach \i in {1,...,6} \draw[edge] (b\i) -- (o);
+  \end{scope}
+
+  \foreach \x/\y in {3.6/0.05, 5.8/0.15, 8.0/0.15}
+    \node[dots] at (\x, \y) {\textbf{.}\\[-4pt]\textbf{.}\\[-4pt]\textbf{.}};
+
+  % Column labels.
+  \foreach \x/\a/\b in {3.6/Input/{15 features}, 5.8/Hidden 1/{32 units, ReLU},
+                        8.0/Hidden 2/{32 units, ReLU}, 10.0/Output/{1 unit, linear}}
+    \node[align=center, text=ink] at (\x, 3.05) {\head{\a}\\{\color{soft}\b}};
+
+  % Input box and a brace over all input units.
+  \node[plain, text width=3.4cm, align=flush left] (in) at (0.25, 0.3)
+    {\head{Request + candidate worker $w$}\\[2pt]
+     15 features $x_w$:\\
+     \textbf{cache:} cached and uncached prompt tokens on $w$\\
+     \textbf{worker load:} queued prefill, active requests\\
+     \textbf{cluster:} mean load, idle share\\[3pt]
+     {\color{ourline}standardized with the training-set mean and s.d.}};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, draw=soft, line width=0.6pt]
+    (3.2, 2.25) -- (3.2, -1.65);
+  \draw[flow] (in.east) -- (3.05, 0.3);
+
+  % Output and the routing decision.
+  \node[base, anchor=west] (c) at (10.5, 0.1) {$\hat c_w$};
+  \node[lbl, anchor=north, align=center] at (o.south) {predicted\\log TTFT};
+  \draw[flow] (o.east) -- (c.west);
+  \node[ours, text width=2.25cm] (pick) at (12.7, 0.1)
+    {\head{Route}\\repeat for every\\candidate worker,\\send the request to\\$\arg\min_w \hat c_w$};
+  \draw[flow] (c.east) -- (pick.west);
+\end{tikzpicture}
+\end{document}

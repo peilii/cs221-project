@@ -1,0 +1,1 @@
+{"id":"chatcmpl-a1d0caaa-3343-42d7-890e-671f606f6160","choices":[{"index":0,"message":{"content":"day tebackfor","refusal":null,"role":"assistant"},"finish_reason":"length","logprobs":null}],"created":1795224649,"model":"Qwen/Qwen3-0.6B","object":"chat.completion","usage":{"prompt_tokens":10,"completion_tokens":4,"total_tokens":14,"prompt_tokens_details":{"cached_tokens":0}}}

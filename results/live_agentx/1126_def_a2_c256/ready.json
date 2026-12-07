@@ -1,0 +1,1 @@
+{"id":"chatcmpl-a9996fde-e6fd-4b97-8b2a-6383b79e5355","choices":[{"index":0,"message":{"content":"ush �round._","refusal":null,"role":"assistant"},"finish_reason":"length","logprobs":null}],"created":1795727644,"model":"Qwen/Qwen3-0.6B","object":"chat.completion","usage":{"prompt_tokens":10,"completion_tokens":4,"total_tokens":14,"prompt_tokens_details":{"cached_tokens":0}}}

@@ -1,0 +1,1 @@
+{"id":"chatcmpl-7492c8a7-7979-46d6-818d-15ed33b1b9d9","choices":[{"index":0,"message":{"content":"cheION differven","refusal":null,"role":"assistant"},"finish_reason":"length","logprobs":null}],"created":1795222856,"model":"Qwen/Qwen3-0.6B","object":"chat.completion","usage":{"prompt_tokens":10,"completion_tokens":4,"total_tokens":14,"prompt_tokens_details":{"cached_tokens":0}}}

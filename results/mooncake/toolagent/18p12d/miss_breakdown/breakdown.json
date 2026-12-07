@@ -1,0 +1,582 @@
+{
+ "rows": {
+  "kv_default_x16": {
+   "all_local": 3917.232,
+   "all_conflict": 327.8688,
+   "all_capacity": 6.884950000000001,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4147.6992,
+   "warm_conflict": 371.17013333333335,
+   "warm_capacity": 0.618,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "kv_default",
+   "speed": 16,
+   "mean_ttft_ms": 174.5050292448016
+  },
+  "kv_default_x20": {
+   "all_local": 3813.7472000000002,
+   "all_conflict": 430.5568,
+   "all_capacity": 7.681749999999999,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4034.743466666667,
+   "warm_conflict": 483.21279999999996,
+   "warm_capacity": 1.5310666666666666,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "kv_default",
+   "speed": 20,
+   "mean_ttft_ms": 222.5761506954007
+  },
+  "kv_default_x27": {
+   "all_local": 3707.0592000000006,
+   "all_conflict": 507.74719999999996,
+   "all_capacity": 37.17935,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 3910.5066666666667,
+   "warm_conflict": 583.1637333333333,
+   "warm_capacity": 25.81693333333333,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "kv_default",
+   "speed": 27,
+   "mean_ttft_ms": 735.2091984740906
+  },
+  "kv_default_x30": {
+   "all_local": 3662.8959999999997,
+   "all_conflict": 459.68639999999994,
+   "all_capacity": 129.40335,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 3847.330133333333,
+   "warm_conflict": 528.6144,
+   "warm_capacity": 143.5428,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "kv_default",
+   "speed": 30,
+   "mean_ttft_ms": 1683.0637993865826
+  },
+  "progress_x16": {
+   "all_local": 4016.1152,
+   "all_conflict": 229.08800000000002,
+   "all_capacity": 6.7825500000000005,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4270.203733333334,
+   "warm_conflict": 248.8021333333333,
+   "warm_capacity": 0.48146666666666665,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "progress",
+   "speed": 16,
+   "mean_ttft_ms": 163.35515513370066
+  },
+  "progress_x20": {
+   "all_local": 3988.3712,
+   "all_conflict": 256.8384,
+   "all_capacity": 6.7761499999999995,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4232.529066666667,
+   "warm_conflict": 286.4853333333333,
+   "warm_capacity": 0.47293333333333337,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "progress",
+   "speed": 20,
+   "mean_ttft_ms": 191.81001490119797
+  },
+  "progress_x27": {
+   "all_local": 3902.5344000000005,
+   "all_conflict": 325.49760000000003,
+   "all_capacity": 23.95375,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4123.438933333333,
+   "warm_conflict": 386.816,
+   "warm_capacity": 9.232400000000002,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "progress",
+   "speed": 27,
+   "mean_ttft_ms": 449.90015380816095
+  },
+  "progress_x30": {
+   "all_local": 3871.4304,
+   "all_conflict": 297.5424,
+   "all_capacity": 83.01295,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4096.674133333333,
+   "warm_conflict": 340.0917333333333,
+   "warm_capacity": 82.72146666666666,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "progress",
+   "speed": 30,
+   "mean_ttft_ms": 1284.0398831055138
+  },
+  "progress_queue_wspt_x16": {
+   "all_local": 4015.8656,
+   "all_conflict": 229.3632,
+   "all_capacity": 6.756950000000001,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4270.634666666667,
+   "warm_conflict": 248.40533333333332,
+   "warm_capacity": 0.44733333333333336,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "progress_queue_wspt",
+   "speed": 16,
+   "mean_ttft_ms": 160.35865105790148
+  },
+  "progress_queue_wspt_x20": {
+   "all_local": 3968.9055999999996,
+   "all_conflict": 276.3232,
+   "all_capacity": 6.756950000000001,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4210.8544,
+   "warm_conflict": 308.1856,
+   "warm_capacity": 0.44733333333333336,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "progress_queue_wspt",
+   "speed": 20,
+   "mean_ttft_ms": 181.0789829024015
+  },
+  "progress_queue_wspt_x27": {
+   "all_local": 3849.4816,
+   "all_conflict": 356.3872,
+   "all_capacity": 46.116949999999996,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4077.7088000000003,
+   "warm_conflict": 411.3792,
+   "warm_capacity": 30.399333333333328,
+   "warm_compulsory": 3774.461666666667,
+   "policy": "progress_queue_wspt",
+   "speed": 27,
+   "mean_ttft_ms": 270.403574201201
+  },
+  "progress_queue_wspt_x30": {
+   "all_local": 3802.8224,
+   "all_conflict": 321.3472,
+   "all_capacity": 127.81615,
+   "all_compulsory": 4032.0569499999997,
+   "warm_local": 4015.3343999999997,
+   "warm_conflict": 376.25173333333333,
+   "warm_capacity": 121.68893333333332,
+   "warm_compulsory": 3780.673933333333,
+   "policy": "progress_queue_wspt",
+   "speed": 30,
+   "mean_ttft_ms": 343.21116091173354
+  }
+ },
+ "checks": [
+  {
+   "run": "kv_default_x16_w12000.json.gz",
+   "mean_ttft_ms": 168.1796155847506,
+   "screen_mean_ttft_ms": 168.1796155847506,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x16_w14000.json.gz",
+   "mean_ttft_ms": 174.263866652006,
+   "screen_mean_ttft_ms": 174.263866652006,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x16_w16000.json.gz",
+   "mean_ttft_ms": 178.05856868000478,
+   "screen_mean_ttft_ms": 178.05856868000478,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x16_w18000.json.gz",
+   "mean_ttft_ms": 176.83157196174588,
+   "screen_mean_ttft_ms": 176.83157196174588,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x16_w19608.json.gz",
+   "mean_ttft_ms": 175.1915233455006,
+   "screen_mean_ttft_ms": 175.1915233455006,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x20_w12000.json.gz",
+   "mean_ttft_ms": 206.4202486719992,
+   "screen_mean_ttft_ms": 206.4202486719992,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x20_w14000.json.gz",
+   "mean_ttft_ms": 231.90071923074854,
+   "screen_mean_ttft_ms": 231.90071923074854,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x20_w16000.json.gz",
+   "mean_ttft_ms": 230.06981953725168,
+   "screen_mean_ttft_ms": 230.06981953725168,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x20_w18000.json.gz",
+   "mean_ttft_ms": 216.2498283779972,
+   "screen_mean_ttft_ms": 216.2498283779972,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x20_w19608.json.gz",
+   "mean_ttft_ms": 228.24013765900696,
+   "screen_mean_ttft_ms": 228.24013765900696,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x27_w12000.json.gz",
+   "mean_ttft_ms": 678.2752463981733,
+   "screen_mean_ttft_ms": 678.2752463981733,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x27_w14000.json.gz",
+   "mean_ttft_ms": 660.2994005811473,
+   "screen_mean_ttft_ms": 660.2994005811473,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x27_w16000.json.gz",
+   "mean_ttft_ms": 652.8048878946292,
+   "screen_mean_ttft_ms": 652.8048878946292,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x27_w18000.json.gz",
+   "mean_ttft_ms": 718.4914092899453,
+   "screen_mean_ttft_ms": 718.4914092899453,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x27_w19608.json.gz",
+   "mean_ttft_ms": 966.1750482065574,
+   "screen_mean_ttft_ms": 966.1750482065574,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x30_w12000.json.gz",
+   "mean_ttft_ms": 1625.686745485669,
+   "screen_mean_ttft_ms": 1625.686745485669,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x30_w14000.json.gz",
+   "mean_ttft_ms": 1604.7696349793302,
+   "screen_mean_ttft_ms": 1604.7696349793302,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x30_w16000.json.gz",
+   "mean_ttft_ms": 1553.5578672369168,
+   "screen_mean_ttft_ms": 1553.5578672369168,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x30_w18000.json.gz",
+   "mean_ttft_ms": 1761.478715978495,
+   "screen_mean_ttft_ms": 1761.478715978495,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "kv_default_x30_w19608.json.gz",
+   "mean_ttft_ms": 1869.8260332525,
+   "screen_mean_ttft_ms": 1869.8260332525,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x16_w12000.json.gz",
+   "mean_ttft_ms": 160.81512545650074,
+   "screen_mean_ttft_ms": 160.81512545650074,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x16_w14000.json.gz",
+   "mean_ttft_ms": 162.66284984875043,
+   "screen_mean_ttft_ms": 162.66284984875043,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x16_w16000.json.gz",
+   "mean_ttft_ms": 164.9145054672525,
+   "screen_mean_ttft_ms": 164.9145054672525,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x16_w18000.json.gz",
+   "mean_ttft_ms": 164.38513112274663,
+   "screen_mean_ttft_ms": 164.38513112274663,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x16_w19608.json.gz",
+   "mean_ttft_ms": 163.99816377325305,
+   "screen_mean_ttft_ms": 163.99816377325305,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x20_w12000.json.gz",
+   "mean_ttft_ms": 180.57077184474429,
+   "screen_mean_ttft_ms": 180.57077184474429,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x20_w14000.json.gz",
+   "mean_ttft_ms": 197.6367374899984,
+   "screen_mean_ttft_ms": 197.6367374899984,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x20_w16000.json.gz",
+   "mean_ttft_ms": 199.7103794739991,
+   "screen_mean_ttft_ms": 199.7103794739991,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x20_w18000.json.gz",
+   "mean_ttft_ms": 188.60679648349796,
+   "screen_mean_ttft_ms": 188.60679648349796,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x20_w19608.json.gz",
+   "mean_ttft_ms": 192.52538921375012,
+   "screen_mean_ttft_ms": 192.52538921375012,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x27_w12000.json.gz",
+   "mean_ttft_ms": 404.80502931130746,
+   "screen_mean_ttft_ms": 404.80502931130746,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x27_w14000.json.gz",
+   "mean_ttft_ms": 435.03043501915,
+   "screen_mean_ttft_ms": 435.03043501915,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x27_w16000.json.gz",
+   "mean_ttft_ms": 450.1427934659597,
+   "screen_mean_ttft_ms": 450.1427934659597,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x27_w18000.json.gz",
+   "mean_ttft_ms": 425.0299041835002,
+   "screen_mean_ttft_ms": 425.0299041835002,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x27_w19608.json.gz",
+   "mean_ttft_ms": 534.4926070608875,
+   "screen_mean_ttft_ms": 534.4926070608875,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x30_w12000.json.gz",
+   "mean_ttft_ms": 1179.0684599227502,
+   "screen_mean_ttft_ms": 1179.0684599227502,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x30_w14000.json.gz",
+   "mean_ttft_ms": 1256.9518374128397,
+   "screen_mean_ttft_ms": 1256.9518374128397,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x30_w16000.json.gz",
+   "mean_ttft_ms": 1199.5679180100758,
+   "screen_mean_ttft_ms": 1199.5679180100758,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x30_w18000.json.gz",
+   "mean_ttft_ms": 1355.2466486976614,
+   "screen_mean_ttft_ms": 1355.2466486976614,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_x30_w19608.json.gz",
+   "mean_ttft_ms": 1429.3645514842417,
+   "screen_mean_ttft_ms": 1429.3645514842417,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x16_w12000.json.gz",
+   "mean_ttft_ms": 158.53877726200392,
+   "screen_mean_ttft_ms": 158.53877726200392,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x16_w14000.json.gz",
+   "mean_ttft_ms": 161.61916944250402,
+   "screen_mean_ttft_ms": 161.61916944250402,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x16_w16000.json.gz",
+   "mean_ttft_ms": 160.8610507677477,
+   "screen_mean_ttft_ms": 160.8610507677477,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x16_w18000.json.gz",
+   "mean_ttft_ms": 161.85888443075171,
+   "screen_mean_ttft_ms": 161.85888443075171,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x16_w19608.json.gz",
+   "mean_ttft_ms": 158.91537338650005,
+   "screen_mean_ttft_ms": 158.91537338650005,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x20_w12000.json.gz",
+   "mean_ttft_ms": 174.3239040602492,
+   "screen_mean_ttft_ms": 174.3239040602492,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x20_w14000.json.gz",
+   "mean_ttft_ms": 182.26696412349912,
+   "screen_mean_ttft_ms": 182.26696412349912,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x20_w16000.json.gz",
+   "mean_ttft_ms": 185.51047858650625,
+   "screen_mean_ttft_ms": 185.51047858650625,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x20_w18000.json.gz",
+   "mean_ttft_ms": 179.28333618275414,
+   "screen_mean_ttft_ms": 179.28333618275414,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x20_w19608.json.gz",
+   "mean_ttft_ms": 184.01023155899884,
+   "screen_mean_ttft_ms": 184.01023155899884,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x27_w12000.json.gz",
+   "mean_ttft_ms": 250.8946590568239,
+   "screen_mean_ttft_ms": 250.8946590568239,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x27_w14000.json.gz",
+   "mean_ttft_ms": 272.7945577573967,
+   "screen_mean_ttft_ms": 272.7945577573967,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x27_w16000.json.gz",
+   "mean_ttft_ms": 261.5634115335169,
+   "screen_mean_ttft_ms": 261.5634115335169,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x27_w18000.json.gz",
+   "mean_ttft_ms": 286.94632703651837,
+   "screen_mean_ttft_ms": 286.94632703651837,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x27_w19608.json.gz",
+   "mean_ttft_ms": 279.8189156217492,
+   "screen_mean_ttft_ms": 279.8189156217492,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x30_w12000.json.gz",
+   "mean_ttft_ms": 323.01606110608407,
+   "screen_mean_ttft_ms": 323.01606110608407,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x30_w14000.json.gz",
+   "mean_ttft_ms": 337.0399537393364,
+   "screen_mean_ttft_ms": 337.0399537393364,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x30_w16000.json.gz",
+   "mean_ttft_ms": 347.39640859483484,
+   "screen_mean_ttft_ms": 347.39640859483484,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x30_w18000.json.gz",
+   "mean_ttft_ms": 339.91064423066405,
+   "screen_mean_ttft_ms": 339.91064423066405,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  },
+  {
+   "run": "progress_queue_wspt_x30_w19608.json.gz",
+   "mean_ttft_ms": 368.69273688774814,
+   "screen_mean_ttft_ms": 368.69273688774814,
+   "matches_screen": true,
+   "reused_beyond_seen": 0
+  }
+ ]
+}

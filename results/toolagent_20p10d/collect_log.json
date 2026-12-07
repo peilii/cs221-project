@@ -1,0 +1,42 @@
+[
+ {
+  "logged_requests": 8000,
+  "joined": 8000,
+  "explore_frac": 0.308,
+  "round": 0,
+  "epsilon": 0.3,
+  "behavior_mean_ttft_ms": 243.4090236983737,
+  "samples": 8000,
+  "val_r2": 0.8291285864623186
+ },
+ {
+  "logged_requests": 8000,
+  "joined": 8000,
+  "explore_frac": 0.107,
+  "round": 1,
+  "epsilon": 0.1,
+  "behavior_mean_ttft_ms": 201.77877033349378,
+  "samples": 16000,
+  "val_r2": 0.8024695482303632
+ },
+ {
+  "logged_requests": 8000,
+  "joined": 8000,
+  "explore_frac": 0.102375,
+  "round": 2,
+  "epsilon": 0.1,
+  "behavior_mean_ttft_ms": 201.33723653260716,
+  "samples": 24000,
+  "val_r2": 0.7935486164376442
+ },
+ {
+  "logged_requests": 8000,
+  "joined": 8000,
+  "explore_frac": 0.100625,
+  "round": 3,
+  "epsilon": 0.1,
+  "behavior_mean_ttft_ms": 193.8647357872451,
+  "samples": 32000,
+  "val_r2": 0.7989078073275976
+ }
+]

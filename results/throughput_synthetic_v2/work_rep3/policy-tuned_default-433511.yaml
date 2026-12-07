@@ -1,0 +1,6 @@
+worker_selection:
+  prefill:
+    parameters:
+      overlap_score_credit: 4.0
+      prefill_load_scale: 1.0
+    type: dynamo-default-cost-fn

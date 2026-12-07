@@ -1,0 +1,1 @@
+{"id":"chatcmpl-be6a166c-a032-43f0-86e6-adbf3c295c10","choices":[{"index":0,"message":{"content":"loatwh mainIG","refusal":null,"role":"assistant"},"finish_reason":"length","logprobs":null}],"created":1795223705,"model":"Qwen/Qwen3-0.6B","object":"chat.completion","usage":{"prompt_tokens":10,"completion_tokens":4,"total_tokens":14,"prompt_tokens_details":{"cached_tokens":0}}}
